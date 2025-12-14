@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMI, GST, Discount और उम्र कैलकुलेटर - All in One Tool</title>
+  <meta name="description" content="EMI Calculator, GST Calculator, Discount Calculator और जन्मतिथि से उम्र निकालने वाला फ्री टूल - सब एक जगह, बिना किसी झंझट के।" />
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    h1, h2 { color: #2c3e50; }
+    .tool { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+    input, button { padding: 8px; margin: 5px 0; width: 100%; }
+  </style>
+</head>
+<body>
+
+<h1>🛠️ All in One Calculator Tools - EMI, GST, Discount, Age</h1>
+<p>नीचे दिए गए फ्री टूल्स की मदद से आप EMI, GST, छूट और वर्तमान उम्र निकाल सकते हैं। यह टूल्स मोबाइल और डेस्कटॉप दोनों पर काम करते हैं।</p>
+
+<div class="tool">
+  <h2>📅 उम्र निकालें (Age Calculator)</h2>
+  <input type="date" id="dob">
+  <button onclick="calculateAge()">उम्र पता करें</button>
+  <p id="ageResult"></p>
+</div>
+
+<div class="tool">
+  <h2>💸 EMI Calculator</h2>
+  <input type="number" id="emiAmount" placeholder="Loan Amount ₹">
+  <input type="number" id="emiRate" placeholder="Annual Interest Rate %">
+  <input type="number" id="emiTime" placeholder="Loan Tenure (in months)">
+  <button onclick="calculateEMI()">EMI निकालें</button>
+  <p id="emiResult"></p>
+</div>
+
+<div class="tool">
+  <h2>🧾 GST Calculator</h2>
+  <input type="number" id="gstAmount" placeholder="Amount ₹">
+  <input type="number" id="gstRate" placeholder="GST Rate (%)">
+  <button onclick="calculateGST()">GST जोड़ें</button>
+  <p id="gstResult"></p>
+</div>
+
+<div class="tool">
+  <h2>🏷️ Discount Calculator</h2>
+  <input type="number" id="discPrice" placeholder="Original Price ₹">
+  <input type="number" id="discRate" placeholder="Discount %">
+  <button onclick="calculateDiscount()">Final Price</button>
+  <p id="discResult"></p>
+</div>
+
+<script>
+  function calculateAge() {
+    const dob = new Date(document.getElementById("dob").value);
+    const today = new Date();
+    let ageY = today.getFullYear() - dob.getFullYear();
+    let ageM = today.getMonth() - dob.getMonth();
+    let ageD = today.getDate() - dob.getDate();
+    if (ageD < 0) { ageM--; ageD += 30; }
+    if (ageM < 0) { ageY--; ageM += 12; }
+    document.getElementById("ageResult").innerText = `आपकी उम्र है: ${ageY} वर्ष, ${ageM} महीने, ${ageD} दिन`;
+  }
+
+  function calculateEMI() {
+    const P = parseFloat(document.getElementById("emiAmount").value);
+    const annualRate = parseFloat(document.getElementById("emiRate").value);
+    const N = parseInt(document.getElementById("emiTime").value);
+    const R = annualRate / 12 / 100;
+    const emi = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+    document.getElementById("emiResult").innerText = `मासिक EMI: ₹${emi.toFixed(2)}`;
+  }
+
+  function calculateGST() {
+    const amount = parseFloat(document.getElementById("gstAmount").value);
+    const rate = parseFloat(document.getElementById("gstRate").value);
+    const gst = (amount * rate) / 100;
+    const total = amount + gst;
+    document.getElementById("gstResult").innerText = `GST: ₹${gst.toFixed(2)}, कुल कीमत: ₹${total.toFixed(2)}`;
+  }
+
+  function calculateDiscount() {
+    const price = parseFloat(document.getElementById("discPrice").value);
+    const disc = parseFloat(document.getElementById("discRate").value);
+    const discount = (price * disc) / 100;
+    const final = price - discount;
+    document.getElementById("discResult").innerText = `छूट: ₹${discount.toFixed(2)}, अंतिम कीमत: ₹${final.toFixed(2)}`;
+  }
+</script>
+
+<p>👉 ये सभी कैलकुलेटर बिलकुल फ्री हैं और बिना किसी ऐप इंस्टॉल के काम करते हैं।</p>
+<p>🔗 Download Our Android App: <b><a href="#">Important Tools APK</a></b></p>
+
+</body>
+</html>
